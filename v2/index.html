@@ -39,17 +39,23 @@ window.CROC_CONFIG = {
     <a class="brand" href="#top" aria-label="CROC Mobile Coloring, back to top">
       <img src="../img/logo-240.webp" srcset="../img/logo-240.webp 240w, ../img/logo-480.webp 480w" sizes="104px" width="240" height="109" alt="CROC Mobile Coloring">
     </a>
-    <nav class="nav" aria-label="Main">
+    <nav class="nav" id="site-nav" aria-label="Main">
       <a href="#services">Services</a>
       <a href="#lab">Color lab</a>
       <a href="#process">How it works</a>
       <a href="#work" data-cfg-hide="photos">Recent work</a>
       <a href="#estimate">Free estimate</a>
+      <a class="nav-call" href="tel:+19174500270">Call 917-450-0270</a>
+      <a class="nav-text" href="sms:+19174500270">Text 917-450-0270</a>
     </nav>
     <a class="btn btn-sun hdr-call" href="tel:+19174500270">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
       <span class="vh">Call </span><span class="lbl">917-450-0270</span>
     </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="vh menu-label">Open menu</span>
+      <span class="menu-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+    </button>
   </div>
 </header>
 
@@ -58,7 +64,7 @@ window.CROC_CONFIG = {
   <div class="blobs" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i></div>
   <div class="wrap hero-in">
     <div class="hero-copy">
-      <p class="tag pop d1"><span class="dot"></span><span>Painting &amp; house services <span class="sep">·</span> <span data-cfg-text="serviceArea">New York area</span></span></p>
+      <p class="tag pop d1"><span class="dot"></span><span>Painting &amp; house services <span class="loc" data-cfg-hide="serviceArea">· <span data-cfg-text="serviceArea">New York area</span></span></span></p>
       <h1 id="hero-title">
         <span class="l1 pop d1">Bring on the</span>
         <span class="vh">color.</span><span class="burst" aria-hidden="true"><span>c</span><span>o</span><span>l</span><span>o</span><span>r</span><span>.</span></span>
@@ -206,7 +212,7 @@ window.CROC_CONFIG = {
       <p class="rv small">Call or text</p>
       <div class="zelle rv">
         <span class="zl">Pay with Zelle</span>
-        <span class="zn">917-450-0270</span>
+        <span class="zn">646-217-1060</span>
         <button type="button" class="zcopy" data-copy="6462171060" aria-label="Copy Zelle number 646-217-1060"><span class="cl">Copy</span></button>
       </div>
       <p class="rv small" data-cfg-hide="hours"><span data-cfg-text="hours"></span></p>
@@ -266,7 +272,7 @@ window.CROC_CONFIG = {
     <div>
       <h3>Services</h3>
       <ul class="clean">
-        <li>Interior &amp; exterior painting</li><li>Home improvements</li><li>Residential &amp; commercial</li><li>Serving the <span data-cfg-text="serviceArea">New York area</span></li>
+        <li>Interior &amp; exterior painting</li><li>Home improvements</li><li>Residential &amp; commercial</li><li data-cfg-hide="serviceArea">Serving the <span data-cfg-text="serviceArea">New York area</span></li>
       </ul>
     </div>
   </div>
