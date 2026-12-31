@@ -19,6 +19,24 @@
   const onScroll = () => { const y = scrollY; hdr && hdr.classList.toggle('scrolled', y > 24); bar && bar.classList.toggle('on', y > innerHeight * .5); };
   addEventListener('scroll', onScroll, { passive: true }); requestAnimationFrame(onScroll);
 
+  // phone menu
+  const menuBtn = $('.menu-btn'), nav = $('#site-nav');
+  const setMenu = open => {
+    if (!menuBtn || !nav) return;
+    menuBtn.setAttribute('aria-expanded', open);
+    const lab = $('.menu-label', menuBtn); if (lab) lab.textContent = open ? 'Close menu' : 'Open menu';
+    nav.classList.toggle('open', open);
+    document.body.classList.toggle('menu-open', open);
+    if (open && hdr) nav.style.top = Math.round(hdr.getBoundingClientRect().bottom) + 'px';
+  };
+  menuBtn && menuBtn.addEventListener('click', () => setMenu(menuBtn.getAttribute('aria-expanded') !== 'true'));
+  nav && $$('a', nav).forEach(a => a.addEventListener('click', () => setMenu(false)));
+  addEventListener('keydown', e => { if (e.key === 'Escape' && menuBtn && menuBtn.getAttribute('aria-expanded') === 'true') { setMenu(false); menuBtn.focus(); } });
+  addEventListener('click', e => {
+    if (!menuBtn || menuBtn.getAttribute('aria-expanded') !== 'true') return;
+    if (!nav.contains(e.target) && !menuBtn.contains(e.target)) setMenu(false);
+  });
+
   // reveals
   const rv = $$('.rv');
   if ('IntersectionObserver' in window && !reduce) {
